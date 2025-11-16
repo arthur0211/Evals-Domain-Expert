@@ -17,7 +17,7 @@
             --color-green: #34C759;
             --color-red: #FF3B30;
             --color-orange: #FF9500;
-            
+
             /* Font Size Scale */
             --font-scale: 1;
             --font-size-base: calc(15px * var(--font-scale));
@@ -26,7 +26,12 @@
             --font-size-xl: calc(18px * var(--font-scale));
             --font-size-2xl: calc(20px * var(--font-scale));
             --font-size-3xl: calc(22px * var(--font-scale));
-            
+
+            /* Display Size Scale */
+            --display-scale: 1;
+            --display-min-height: calc(200px * var(--display-scale));
+            --display-max-height: calc(70vh * var(--display-scale));
+
             --color-background: #FFFFFF;
             --color-surface: #FFFFFF;
             --color-surface-secondary: #F9F9F9;
@@ -34,10 +39,10 @@
             --color-text-secondary: #3C3C43;
             --color-text-tertiary: #8E8E93;
             --color-border: #E5E5EA;
-            
+
             --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
             --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.12);
-            
+
             --space-xs: 4px;
             --space-sm: 8px;
             --space-md: 12px;
@@ -46,12 +51,12 @@
             --space-2xl: 24px;
             --space-3xl: 32px;
             --space-4xl: 40px;
-            
+
             --radius-md: 8px;
             --radius-lg: 12px;
             --radius-xl: 16px;
             --radius-full: 9999px;
-            
+
             --font-family-system: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
             --transition-normal: 250ms cubic-bezier(0.25, 0.1, 0.25, 1);
         }
@@ -861,8 +866,8 @@
             border: 1px solid var(--color-border);
             border-radius: var(--radius-lg);
             padding: var(--space-xl);
-            min-height: 200px;
-            max-height: 70vh;
+            min-height: var(--display-min-height);
+            max-height: var(--display-max-height);
             font-size: var(--font-size-base);
             line-height: 1.6;
             color: var(--color-text-primary);
@@ -871,6 +876,7 @@
             box-sizing: border-box;
             overflow-y: auto;
             overflow-x: hidden;
+            transition: min-height var(--transition-normal), max-height var(--transition-normal);
         }
 
         /* Smooth scrollbar styling */
@@ -1413,6 +1419,174 @@
                 order: 3;
             }
         }
+
+        /* Column Selection Modal Styles */
+        #column-selection-overlay .overlay-content {
+            width: 90vw;
+            max-width: 800px;
+            max-height: 95vh;
+        }
+
+        .column-selection-container {
+            padding: 20px;
+            max-height: calc(95vh - 120px);
+            overflow-y: auto;
+        }
+
+        .column-section {
+            margin-bottom: 25px;
+        }
+
+        .column-section h4 {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--color-text-primary);
+        }
+
+        .column-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .column-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--color-surface-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .column-option:hover {
+            border-color: var(--color-emerald);
+            background: var(--color-surface);
+        }
+
+        .column-option input[type="radio"],
+        .column-option input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .column-option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: var(--font-size-base);
+            color: var(--color-text-primary);
+        }
+
+        .column-info {
+            background: var(--color-surface-secondary);
+            padding: 12px;
+            border-radius: var(--radius-md);
+            margin-top: 8px;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .sequence-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .sequence-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .sequence-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--color-surface-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .sequence-option:hover {
+            border-color: var(--color-emerald);
+            background: var(--color-surface);
+        }
+
+        .sequence-option input[type="radio"] {
+            cursor: pointer;
+        }
+
+        .sequence-option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: var(--font-size-base);
+        }
+
+        /* View Controls Styles */
+        .view-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 8px 12px;
+            background: var(--color-surface-secondary);
+            border-radius: var(--radius-lg);
+        }
+
+        .view-control-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-control-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .view-control-buttons {
+            display: flex;
+            gap: 4px;
+        }
+
+        .view-control-btn {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-primary);
+            transition: all var(--transition-normal);
+            min-width: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .view-control-btn:hover {
+            border-color: var(--color-emerald);
+            color: var(--color-emerald);
+        }
+
+        .view-control-btn:active {
+            transform: scale(0.95);
+        }
+
+        .view-control-value {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-primary);
+            font-weight: 500;
+            min-width: 40px;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -1539,6 +1713,18 @@
                             </div>
                         </div>
                     </div>
+                    <!-- View Controls -->
+                    <div class="view-controls">
+                        <div class="view-control-group">
+                            <span class="view-control-label" id="display-size-label">Tamanho:</span>
+                            <div class="view-control-buttons">
+                                <button class="view-control-btn" id="decrease-display-size" title="Diminuir tamanho da visualização">−</button>
+                                <span class="view-control-value" id="display-size-value">100%</span>
+                                <button class="view-control-btn" id="increase-display-size" title="Aumentar tamanho da visualização">+</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="eval-actions">
                         <!-- Botões de Navegação -->
                         <div class="nav-buttons-header">
@@ -1549,7 +1735,7 @@
                                 Próximo →
                             </button>
                         </div>
-                        
+
                         <!-- Ações adicionais -->
                         <button id="new-session-button" class="text-button" title="Nova Sessão (Ctrl+N)">Nova Sessão</button>
                         <button id="export-button" class="text-button" title="Exportar (Ctrl+E)">Exportar</button>
@@ -1595,6 +1781,13 @@
                                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                                     </svg>
                                 </button>
+                            </div>
+                            <!-- Metadata Section -->
+                            <div id="metadata-section" class="hidden" style="margin-top: 15px;">
+                                <div style="font-size: 13px; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 8px;">Metadados:</div>
+                                <div id="metadata-content" style="background: var(--color-surface-secondary); padding: 12px; border-radius: var(--radius-md); font-size: 13px; line-height: 1.6;">
+                                    <!-- Metadata will be displayed here -->
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1768,6 +1961,64 @@
                             <button id="cancel-export" class="nav-button secondary">Cancelar</button>
                             <button id="confirm-export" class="nav-button primary">Exportar</button>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Column Selection Modal -->
+        <div id="column-selection-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <div class="overlay-header">
+                    <h3 id="column-selection-title">Configurar Importação</h3>
+                    <button id="close-column-selection" class="icon-button">✕</button>
+                </div>
+                <div class="column-selection-container">
+                    <div class="column-section">
+                        <h4 id="input-column-header">Selecione a coluna de Input:</h4>
+                        <div id="input-column-options" class="column-grid">
+                            <!-- Será populado dinamicamente -->
+                        </div>
+                    </div>
+
+                    <div class="column-section">
+                        <h4 id="output-column-header">Selecione a coluna de Output:</h4>
+                        <div id="output-column-options" class="column-grid">
+                            <!-- Será populado dinamicamente -->
+                        </div>
+                    </div>
+
+                    <div class="column-section">
+                        <h4 id="metadata-columns-header">Colunas de Metadados (opcional):</h4>
+                        <div class="column-info">
+                            Selecione colunas adicionais que deseja incluir como metadados na visualização
+                        </div>
+                        <div id="metadata-column-options" class="column-grid">
+                            <!-- Será populado dinamicamente -->
+                        </div>
+                    </div>
+
+                    <div class="sequence-section">
+                        <h4 id="sequence-order-header">Ordem de Apresentação:</h4>
+                        <div class="sequence-options" id="sequence-options">
+                            <div class="sequence-option">
+                                <input type="radio" name="sequence" id="seq-sequential" value="sequential" checked>
+                                <label for="seq-sequential" id="seq-sequential-label">Sequencial</label>
+                            </div>
+                            <div class="sequence-option">
+                                <input type="radio" name="sequence" id="seq-random" value="random">
+                                <label for="seq-random" id="seq-random-label">Aleatória</label>
+                            </div>
+                            <div class="sequence-option">
+                                <input type="radio" name="sequence" id="seq-reverse" value="reverse">
+                                <label for="seq-reverse" id="seq-reverse-label">Reversa</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--color-border);">
+                        <button id="cancel-column-selection" class="nav-button secondary">Cancelar</button>
+                        <button id="confirm-column-selection" class="nav-button primary">Continuar</button>
                     </div>
                 </div>
             </div>
@@ -2729,6 +2980,15 @@
                 this.searchResults = [];
                 this.isSearchMode = false;
                 this.fontScale = 1;
+                this.displayScale = 1;
+
+                // Column selection
+                this.headers = [];
+                this.selectedInputColumn = null;
+                this.selectedOutputColumn = null;
+                this.selectedMetadataColumns = [];
+                this.sequenceOrder = 'sequential';
+
                 this.init();
             }
 
@@ -2944,6 +3204,16 @@
                 const copyInputBtn = document.getElementById('copy-input-btn');
                 if (copyInputBtn) {
                     copyInputBtn.addEventListener('click', () => this.copyInput());
+                }
+
+                // Display size controls
+                const increaseDisplayBtn = document.getElementById('increase-display-size');
+                const decreaseDisplayBtn = document.getElementById('decrease-display-size');
+                if (increaseDisplayBtn) {
+                    increaseDisplayBtn.addEventListener('click', () => this.adjustDisplaySize(true));
+                }
+                if (decreaseDisplayBtn) {
+                    decreaseDisplayBtn.addEventListener('click', () => this.adjustDisplaySize(false));
                 }
             }
 
@@ -3547,14 +3817,15 @@
                         }
 
                         this.data = data;
-                        
+                        this.headers = headers;
+
                         // Se é CSV exportado, carregar as avaliações
                         if (isExportedCSV && evaluations.size > 0) {
                             this.evaluations = evaluations;
-                            this.showPreview(true, evaluations.size);
-                        } else {
-                            this.showPreview(false, 0);
                         }
+
+                        // Show column selection modal
+                        this.showColumnSelectionModal(isExportedCSV, evaluations.size);
 
                     } catch (error) {
                         this.showError(error.message);
@@ -3657,6 +3928,129 @@
                 this.showToast(message, 'error');
             }
 
+            showColumnSelectionModal(isExportedCSV = false, loadedEvaluations = 0) {
+                document.getElementById('upload-progress').classList.add('hidden');
+
+                // Auto-detect columns
+                const inputCol = this.headers.find(h => h.toLowerCase().trim() === 'input') || this.headers[0];
+                const outputCol = this.headers.find(h => h.toLowerCase().trim() === 'llm_output') || this.headers[1];
+
+                // Populate input column options
+                const inputOptions = document.getElementById('input-column-options');
+                inputOptions.innerHTML = this.headers.map((header, index) => `
+                    <div class="column-option">
+                        <input type="radio" id="input-col-${index}" name="input-column" value="${header}"
+                               ${header === inputCol ? 'checked' : ''}>
+                        <label for="input-col-${index}">${header}</label>
+                    </div>
+                `).join('');
+
+                // Populate output column options
+                const outputOptions = document.getElementById('output-column-options');
+                outputOptions.innerHTML = this.headers.map((header, index) => `
+                    <div class="column-option">
+                        <input type="radio" id="output-col-${index}" name="output-column" value="${header}"
+                               ${header === outputCol ? 'checked' : ''}>
+                        <label for="output-col-${index}">${header}</label>
+                    </div>
+                `).join('');
+
+                // Populate metadata column options (exclude input and output)
+                const metadataOptions = document.getElementById('metadata-column-options');
+                const excludeColumns = ['input', 'llm_output', 'evaluation', 'labels', 'ideal_output', 'comments', 'evaluation_timestamp'];
+                const metadataHeaders = this.headers.filter(h => !excludeColumns.includes(h.toLowerCase().trim()));
+
+                if (metadataHeaders.length > 0) {
+                    metadataOptions.innerHTML = metadataHeaders.map((header, index) => `
+                        <div class="column-option">
+                            <input type="checkbox" id="metadata-col-${index}" name="metadata-column" value="${header}">
+                            <label for="metadata-col-${index}">${header}</label>
+                        </div>
+                    `).join('');
+                } else {
+                    metadataOptions.innerHTML = '<p style="color: var(--color-text-tertiary); font-size: 14px;">Nenhuma coluna de metadados disponível</p>';
+                }
+
+                // Set up event listeners for the modal
+                const closeBtn = document.getElementById('close-column-selection');
+                const cancelBtn = document.getElementById('cancel-column-selection');
+                const confirmBtn = document.getElementById('confirm-column-selection');
+
+                const closeModal = () => {
+                    document.getElementById('column-selection-overlay').classList.add('hidden');
+                };
+
+                closeBtn.onclick = closeModal;
+                cancelBtn.onclick = closeModal;
+                confirmBtn.onclick = () => {
+                    this.confirmColumnSelection(isExportedCSV, loadedEvaluations);
+                };
+
+                // Show modal
+                document.getElementById('column-selection-overlay').classList.remove('hidden');
+            }
+
+            confirmColumnSelection(isExportedCSV = false, loadedEvaluations = 0) {
+                // Get selected columns
+                const inputRadio = document.querySelector('input[name="input-column"]:checked');
+                const outputRadio = document.querySelector('input[name="output-column"]:checked');
+
+                if (!inputRadio || !outputRadio) {
+                    this.showToast('Por favor, selecione as colunas de Input e Output', 'error');
+                    return;
+                }
+
+                this.selectedInputColumn = inputRadio.value;
+                this.selectedOutputColumn = outputRadio.value;
+
+                // Get selected metadata columns
+                const metadataCheckboxes = document.querySelectorAll('input[name="metadata-column"]:checked');
+                this.selectedMetadataColumns = Array.from(metadataCheckboxes).map(cb => cb.value);
+
+                // Get sequence order
+                const sequenceRadio = document.querySelector('input[name="sequence"]:checked');
+                this.sequenceOrder = sequenceRadio ? sequenceRadio.value : 'sequential';
+
+                // Apply sequence order
+                this.applySequenceOrder();
+
+                // Close modal and show preview
+                document.getElementById('column-selection-overlay').classList.add('hidden');
+                this.showPreview(isExportedCSV, loadedEvaluations);
+            }
+
+            applySequenceOrder() {
+                if (this.sequenceOrder === 'random') {
+                    // Fisher-Yates shuffle
+                    for (let i = this.data.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [this.data[i], this.data[j]] = [this.data[j], this.data[i]];
+                    }
+                } else if (this.sequenceOrder === 'reverse') {
+                    this.data.reverse();
+                }
+                // sequential is default, no change needed
+            }
+
+            adjustDisplaySize(increase = true) {
+                const step = 0.1;
+                const min = 0.5;
+                const max = 2.0;
+
+                if (increase) {
+                    this.displayScale = Math.min(max, this.displayScale + step);
+                } else {
+                    this.displayScale = Math.max(min, this.displayScale - step);
+                }
+
+                // Apply the new scale
+                document.documentElement.style.setProperty('--display-scale', this.displayScale);
+
+                // Update display
+                const percentage = Math.round(this.displayScale * 100);
+                document.getElementById('display-size-value').textContent = `${percentage}%`;
+            }
+
             startEvaluation() {
                 if (this.data.length === 0) {
                     this.showToast(this.t('noDataToExport'), 'error');
@@ -3711,6 +4105,21 @@
                 document.getElementById('current-input').textContent = currentData[inputCol] || '';
                 document.getElementById('current-output').textContent = currentData[outputCol] || '';
 
+                // Update metadata if selected
+                const metadataSection = document.getElementById('metadata-section');
+                const metadataContent = document.getElementById('metadata-content');
+
+                if (this.selectedMetadataColumns && this.selectedMetadataColumns.length > 0) {
+                    const metadataHtml = this.selectedMetadataColumns.map(col => {
+                        const value = currentData[col] || 'N/A';
+                        return `<div><strong>${col}:</strong> ${value}</div>`;
+                    }).join('');
+                    metadataContent.innerHTML = metadataHtml;
+                    metadataSection.classList.remove('hidden');
+                } else {
+                    metadataSection.classList.add('hidden');
+                }
+
                 // Update progress
                 document.getElementById('current-item').textContent = this.currentIndex + 1;
                 this.updateProgressBar();
@@ -3723,11 +4132,17 @@
             }
 
             findInputColumn() {
+                if (this.selectedInputColumn) {
+                    return this.selectedInputColumn;
+                }
                 const headers = Object.keys(this.data[0]);
                 return headers.find(h => h.toLowerCase().includes('input')) || headers[0];
             }
 
             findOutputColumn() {
+                if (this.selectedOutputColumn) {
+                    return this.selectedOutputColumn;
+                }
                 const headers = Object.keys(this.data[0]);
                 return headers.find(h => h.toLowerCase().includes('output')) || headers[1];
             }
